@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Startseite</title>
+<style>
+    body {
+        background-color: #1e1e1e;
+        color: #ddd;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 90vh;
+        margin: 0;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 2.3rem;
+        color: #fff;
+    }
+
+    input[type="text"] {
+        width: 450px;
+        padding: 12px;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+        background: #2a2a2a;
+        color: #eee;
+        font-size: 1.1rem;
+    }
+
+    .links {
+        margin-top: 40px;
+    }
+
+    .links a {
+        margin: 0 10px;
+        padding: 12px 18px;
+        background: #333;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .links a:hover {
+        background: #555;
+    }
+</style>
+</head>
+<body>
+
+<h1>Willkommen</h1>
+
+<label for="searchBox"></label><input id="searchBox" type="text" placeholder="Suche im Web..."
+                                      onkeypress="if(event.key === 'Enter'){ search(); }">
+
+<div class="links">
+    <a href="https://youtube.com">YouTube</a>
+    <a href="https://github.com">GitHub</a>
+    <a href="https://chat.openai.com">ChatGPT</a>
+</div>
+
+<script>
+function search() {
+    const query = document.getElementById('searchBox').value;
+    if (query.trim() !== "") {
+        window.location.href = "https://duckduckgo.com/?q=" + encodeURIComponent(query);
+    }
+}
+</script>
+
+</body>
+</html>
